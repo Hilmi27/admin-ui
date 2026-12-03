@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import PostCard from "./PostCard.jsx";
-import { getPosts } from "./Services.js";
+import { getPosts } from "../Services.js";
 
 function Exercise() {
   const [posts, setPosts] = useState([]);
