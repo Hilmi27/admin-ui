@@ -1,14 +1,9 @@
-import React from "react";
-
-function AtomCard({ children, className = "" }) {
+const AtomCard = ({ children, className = "" }) => {
   return (
-    <>
-      <div
-        className={`bg-gray-06 border border-gray-01 p-5 rounded-lg shadow-lg ${className}`}>
-        {children}
-      </div>
-    </>
+    <section className={`min-h-32 rounded-xl p-5 shadow-sm ${className}`}>
+      {children}
+    </section>
   );
-}
+};
 
 export default AtomCard;
