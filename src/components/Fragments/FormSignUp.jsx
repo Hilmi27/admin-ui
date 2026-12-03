@@ -2,6 +2,7 @@ import React from "react";
 import LabeledInput from "../Elements/LabeledInput";
 import CheckBox from "../Elements/CheckBox";
 import Button from "../Elements/Button";
+import { Link } from "react-router-dom";
 
 function FormSignUp() {
   function handleSubmit(event) {
@@ -108,9 +109,9 @@ function FormSignUp() {
 
       <div className="flex justify-center text-sm">
         <span className="text-gray-02">Already have an account?&nbsp;</span>
-        <a href="/" className="font-bold text-primary">
+        <Link to="/login" className="font-bold text-primary">
           Sign in
-        </a>
+        </Link>
       </div>
     </>
   );
