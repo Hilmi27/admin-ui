@@ -1,83 +1,102 @@
 import React from "react";
+import { NavLink } from "react-router-dom";
+import NotificationsIcon from "@mui/icons-material/Notifications";
+
 import Logo from "../Elements/Logo";
 import Input from "../Elements/Input";
+import Icon from "../Elements/Icon";
 
-function MainLayout(props) {
-  const { children } = props;
-
-  const menuItems = [
-    { icon: "O", label: "Overview" },
-    { icon: "B", label: "Balances" },
-    { icon: "T", label: "Transactions" },
+function MainLayout({ children }) {
+  const menu = [
+    { id: 1, name: "Overview", icon: <Icon.Overview />, link: "/" },
+    { id: 2, name: "Balances", icon: <Icon.Balance />, link: "/balance" },
+    {
+      id: 3,
+      name: "Transaction",
+      icon: <Icon.Transaction />,
+      link: "/transaction",
+    },
+    { id: 4, name: "Bills", icon: <Icon.Bill />, link: "/bill" },
+    { id: 5, name: "Expenses", icon: <Icon.Expense />, link: "/expense" },
+    { id: 6, name: "Goals", icon: <Icon.Goal />, link: "/goal" },
+    { id: 7, name: "Settings", icon: <Icon.Setting />, link: "/setting" },
   ];
 
   return (
-    <div className="flex h-screen min-h-0">
-      <aside className="flex w-28 flex-col justify-between bg-defaultBlack px-4 py-6 text-special-bg2 sm:w-64 sm:px-7 sm:py-12">
+    <div className="flex min-h-screen">
+      <aside className="bg-defaultBlack w-28 sm:w-64 text-special-bg2 flex flex-col justify-between px-7 py-12">
         <div>
           <div className="mb-10">
             <Logo variant="secondary" />
           </div>
 
           <nav>
-            {menuItems.map((item) => (
-              <div
-                key={item.label}
-                className="flex rounded-md px-4 py-3 hover:bg-special-bg3 hover:text-white">
+            {menu.map((item) => (
+              <NavLink
+                key={item.id}
+                to={item.link}
+                end={item.link === "/"}
+                className={({ isActive }) =>
+                  `flex px-4 py-3 rounded-md hover:text-white hover:font-bold hover:scale-105 ${
+                    isActive
+                      ? "bg-primary text-white font-bold"
+                      : "hover:bg-special-bg3"
+                  }`
+                }>
                 <div className="mx-auto sm:mx-0">{item.icon}</div>
-                <div className="ms-3 hidden sm:block">{item.label}</div>
-              </div>
+                <div className="ms-3 hidden sm:block">{item.name}</div>
+              </NavLink>
             ))}
           </nav>
         </div>
 
         <div>
-          <div className="flex rounded-md bg-special-bg3 px-4 py-3 text-white">
-            <div className="mx-auto sm:mx-0">L</div>
+          <div className="flex hover:bg-special-bg3 hover:text-white hover:font-bold px-4 py-3 rounded-md">
+            <div className="mx-auto sm:mx-0">
+              <Icon.Logout />
+            </div>
             <div className="ms-3 hidden sm:block">Logout</div>
           </div>
 
-          <div className="my-10 border border-b-special-bg" />
+          <hr className="my-10 border-gray-05" />
 
-          <div className="flex items-center justify-between">
-            <div>Avatar</div>
+          <div className="flex justify-between items-center">
+            <div className="mx-auto sm:mx-0">Avatar</div>
 
             <div className="hidden sm:block">
-              Username
-              <br />
-              View Profile
+              <div>Username</div>
+              <div>View Profile</div>
             </div>
 
-            <div className="hidden sm:block">icon</div>
+            <div className="hidden sm:block">
+              <Icon.Detail size={15} />
+            </div>
           </div>
         </div>
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col bg-special-mainBg">
-        <header className="flex shrink-0 items-center justify-between border border-b border-gray-05 px-6 py-7">
+      <main className="bg-special-mainBg flex-1 flex flex-col">
+        <header className="border border-b border-gray-05 px-6 py-7 flex justify-between">
           <div className="flex items-center">
-            <div className="me-6 text-2xl font-bold">Username</div>
-            <div className="hidden text-gray-03 sm:block">May 19, 2023</div>
+            <div className="font-bold text-2xl me-6">Username</div>
+
+            <div className="text-gray-03 flex items-center">
+              <Icon.ChevronRight size={20} />
+              <span>May 19, 2023</span>
+            </div>
           </div>
 
           <div className="flex items-center">
-            <div className="me-10">icon</div>
-
-            <div className="w-32 sm:w-48">
-              <Input
-                type="search"
-                placeholder="Search here"
-                backgroundColor="bg-white"
-                border="border-white"
-              />
+            <div className="me-10">
+              <NotificationsIcon className="text-gray-01 scale-110" />
             </div>
+
+            <Input backgroundColor="bg-white" border="border-white" />
           </div>
         </header>
 
-        <main className="min-h-0 flex-1 overflow-auto px-6 py-4">
-          {children}
-        </main>
-      </div>
+        <div className="flex-1 px-6 py-4">{children}</div>
+      </main>
     </div>
   );
 }
