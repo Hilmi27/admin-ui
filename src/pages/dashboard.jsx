@@ -6,18 +6,25 @@ import CardUpcomingBill from "../components/Fragments/CardUpcomingBill";
 import CardRecentTransaction from "../components/Fragments/CardRecentTransaction";
 import CardStatistic from "../components/Fragments/CardStatistic";
 import CardExpenseBreakdown from "../components/Fragments/CardExpenseBreakdown";
-import { bills, expensesBreakdowns, transactions } from "../data";
+import {
+  balances,
+  bills,
+  expensesBreakdowns,
+  expensesStatistics,
+  goals,
+  transactions,
+} from "../data";
 
 function Dashboard() {
   return (
     <MainLayout>
       <div className="grid sm:grid-cols-12 gap-6">
         <div className="sm:col-span-4">
-          <CardBalance />
+          <CardBalance data={balances} />
         </div>
 
         <div className="sm:col-span-4">
-          <CardGoal />
+          <CardGoal data={goals} />
         </div>
 
         <div className="sm:col-span-4">
@@ -29,7 +36,7 @@ function Dashboard() {
         </div>
 
         <div className="sm:col-span-4">
-          <CardStatistic />
+          <CardStatistic data={expensesStatistics} />
         </div>
 
         <div className="sm:col-span-4">
