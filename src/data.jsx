@@ -103,8 +103,16 @@ export const expensesBreakdowns = [
 export const expensesStatistics = {
   dataKey: "date",
   series: [
-    { dataKey: "amountThisWeek", label: "This Week", color: "#E8E8E8" },
-    { dataKey: "amountLastWeek", label: "Last Week", color: "#299D91" },
+    {
+      dataKey: "amountThisWeek",
+      label: "This Week",
+      color: "#E8E8E8",
+    },
+    {
+      dataKey: "amountLastWeek",
+      label: "Last Week",
+      color: "#299D91",
+    },
   ],
   data: [
     {

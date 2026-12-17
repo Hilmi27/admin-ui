@@ -1,23 +1,22 @@
-import React from "react";
 import Card from "../Elements/Card";
 import BarsDataset from "../Elements/BarsDataset";
 
-function CardStatistic(props) {
-  const { data } = props;
-
+export default function CardStatistic({ data }) {
   return (
     <Card
       title="Statistics"
       desc={
         <>
-          <select className="font-bold text-2xl">
-            <option>Weekly Comparison</option>
+          <select
+            className="text-2xl font-bold"
+            defaultValue="Weekly Comparison"
+            aria-label="Statistic period">
+            <option value="Weekly Comparison">Weekly Comparison</option>
           </select>
+
           <BarsDataset dataset={data} />
         </>
       }
     />
   );
 }
-
-export default CardStatistic;
